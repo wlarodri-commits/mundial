@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Álbum Mundial 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap');
+
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2236;
+    --border: #1f2d45;
+    --accent: #f59e0b;
+    --accent2: #3b82f6;
+    --green: #22c55e;
+    --red: #ef4444;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --card: #141c2e;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+  }
+
+  /* ─── AUTH SCREEN ─── */
+  #auth-screen {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 60% 40%, #1a2a4a 0%, var(--bg) 70%);
+  }
+  .auth-box {
+    text-align: center;
+    padding: 3rem 2rem;
+    max-width: 380px;
+  }
+  .auth-box h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    letter-spacing: 2px;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: .5rem;
+  }
+  .auth-box h1 span { color: var(--text); }
+  .auth-box p { color: var(--muted); margin-bottom: 2rem; font-size: .95rem; }
+  .btn-google {
+    display: flex; align-items: center; justify-content: center; gap: .75rem;
+    background: white; color: #1a1a1a;
+    border: none; border-radius: 8px;
+    padding: .85rem 2rem; font-size: 1rem; font-weight: 600;
+    cursor: pointer; width: 100%;
+    transition: opacity .2s;
+  }
+  .btn-google:hover { opacity: .9; }
+  .btn-google svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+  /* ─── APP LAYOUT ─── */
+  #app { display: none; }
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: .75rem 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+    position: sticky; top: 0; z-index: 100;
+  }
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem; letter-spacing: 1px;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .logo span { color: var(--text); }
+  .header-right {
+    margin-left: auto; display: flex; align-items: center; gap: .75rem;
+  }
+  .user-chip {
+    display: flex; align-items: center; gap: .5rem;
+    font-size: .85rem; color: var(--muted);
+  }
+  .user-chip img {
+    width: 28px; height: 28px; border-radius: 50%;
+  }
+  .btn-signout {
+    background: none; border: 1px solid var(--border);
+    color: var(--muted); border-radius: 6px;
+    padding: .35rem .75rem; font-size: .8rem;
+    cursor: pointer;
+  }
+  .btn-signout:hover { color: var(--text); border-color: var(--muted); }
+
+  /* ─── TABS ─── */
+  .tabs {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex; gap: 0;
+    padding: 0 1.5rem;
+    overflow-x: auto;
+  }
+  .tab-btn {
+    background: none; border: none; border-bottom: 2px solid transparent;
+    color: var(--muted); padding: .85rem 1.25rem;
+    font-size: .9rem; font-weight: 500; cursor: pointer;
+    white-space: nowrap;
+    transition: color .15s, border-color .15s;
+  }
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .tab-btn:hover:not(.active) { color: var(--text); }
+
+  /* ─── MAIN ─── */
+  main { padding: 1.5rem; max-width: 1200px; margin: 0 auto; }
+
+  /* ─── PROGRESS BAR ─── */
+  .progress-bar-wrap {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.25rem 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .progress-header {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-bottom: .75rem;
+  }
+  .progress-label { font-size: .85rem; color: var(--muted); }
+  .progress-count { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--accent); }
+  .progress-count span { font-size: 1rem; color: var(--muted); font-family: 'Inter', sans-serif; }
+  .bar { background: var(--bg); border-radius: 999px; height: 8px; overflow: hidden; }
+  .bar-fill { background: linear-gradient(90deg, var(--accent2), var(--accent)); height: 100%; border-radius: 999px; transition: width .5s ease; }
+
+  /* ─── SEARCH / FILTER ─── */
+  .toolbar {
+    display: flex; gap: .75rem; margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+  }
+  .search-input {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; padding: .55rem 1rem;
+    color: var(--text); font-size: .9rem;
+    flex: 1; min-width: 180px;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--accent2); }
+  .filter-btn {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; padding: .55rem 1rem;
+    color: var(--muted); font-size: .85rem;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .filter-btn.active { background: var(--accent); color: #000; border-color: var(--accent); font-weight: 600; }
+  .filter-btn:hover:not(.active) { color: var(--text); border-color: var(--muted); }
+
+  /* ─── TEAM GRID ─── */
+  .teams-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+  .team-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; overflow: hidden;
+    cursor: pointer;
+    transition: border-color .15s, transform .1s;
+  }
+  .team-card:hover { border-color: var(--accent2); transform: translateY(-1px); }
+  .team-card-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: .9rem 1.1rem .6rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .team-name { font-weight: 600; font-size: .95rem; }
+  .team-code { font-size: .7rem; color: var(--muted); letter-spacing: 1px; }
+  .team-progress-txt { font-size: .8rem; color: var(--muted); }
+  .team-bar { background: var(--bg); height: 4px; }
+  .team-bar-fill { height: 100%; background: var(--green); transition: width .4s; }
+  .team-stickers {
+    display: flex; flex-wrap: wrap; gap: 4px;
+    padding: .8rem 1rem;
+  }
+
+  /* ─── STICKER CHIP ─── */
+  .sticker {
+    position: relative;
+    width: 34px; height: 34px;
+    border-radius: 6px;
+    background: var(--surface2); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: .6rem; font-weight: 600; color: var(--muted);
+    cursor: pointer;
+    transition: all .1s;
+    user-select: none;
+  }
+  .sticker.owned { background: #14532d; border-color: #22c55e40; color: var(--green); }
+  .sticker.repeat {
+    background: #1e3a5f; border-color: #3b82f640; color: var(--accent2);
+    outline: 2px solid var(--accent2);
+    outline-offset: -2px;
+  }
+  .sticker.foil { border-color: var(--accent); }
+  .sticker.foil.owned { background: #422006; border-color: var(--accent); color: var(--accent); }
+  .sticker:hover { transform: scale(1.15); z-index: 2; }
+  .sticker .repeat-badge {
+    position: absolute; top: -5px; right: -5px;
+    background: var(--accent2); color: white;
+    border-radius: 50%; width: 14px; height: 14px;
+    font-size: .55rem; display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+  }
+
+  /* ─── CONTEXT MENU ─── */
+  #ctx-menu {
+    position: fixed; z-index: 999;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; box-shadow: 0 8px 32px #000a;
+    min-width: 180px;
+    display: none;
+    overflow: hidden;
+  }
+  .ctx-item {
+    padding: .65rem 1rem; font-size: .88rem;
+    cursor: pointer; display: flex; align-items: center; gap: .5rem;
+    transition: background .1s;
+  }
+  .ctx-item:hover { background: var(--surface2); }
+  .ctx-item .ctx-icon { font-size: 1rem; width: 20px; text-align: center; }
+  .ctx-sep { height: 1px; background: var(--border); }
+
+  /* ─── INTERCAMBIO TAB ─── */
+  .exchange-section { margin-bottom: 2rem; }
+  .exchange-section h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem; letter-spacing: 1px;
+    color: var(--accent); margin-bottom: 1rem;
+  }
+  .members-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: .75rem; margin-bottom: 1rem;
+  }
+  .member-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 1rem;
+    display: flex; align-items: center; gap: .75rem;
+  }
+  .member-avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: var(--surface2); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+  }
+  .member-avatar img { width: 38px; height: 38px; border-radius: 50%; }
+  .member-name { font-size: .9rem; font-weight: 600; }
+  .member-stats { font-size: .75rem; color: var(--muted); }
+
+  .match-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 1.25rem;
+    margin-bottom: .75rem;
+  }
+  .match-header {
+    display: flex; align-items: center; gap: .75rem; margin-bottom: .75rem;
+  }
+  .match-header .member-name { font-size: 1rem; }
+  .match-count {
+    margin-left: auto;
+    background: var(--green); color: #000;
+    border-radius: 999px; padding: .2rem .75rem;
+    font-size: .8rem; font-weight: 700;
+  }
+  .match-stickers {
+    display: flex; flex-wrap: wrap; gap: 6px;
+  }
+  .match-chip {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 6px; padding: .3rem .6rem;
+    font-size: .78rem;
+  }
+
+  .export-btn {
+    background: var(--accent); color: #000;
+    border: none; border-radius: 8px;
+    padding: .65rem 1.5rem; font-size: .9rem; font-weight: 700;
+    cursor: pointer; margin-top: 1rem;
+    display: flex; align-items: center; gap: .5rem;
+  }
+  .export-btn:hover { opacity: .9; }
+
+  /* ─── ESTADÍSTICAS TAB ─── */
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1rem; margin-bottom: 2rem;
+  }
+  .stat-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.25rem;
+    text-align: center;
+  }
+  .stat-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem; color: var(--accent); line-height: 1;
+  }
+  .stat-label { font-size: .8rem; color: var(--muted); margin-top: .25rem; }
+
+  /* ─── LOADING ─── */
+  #loading {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 100vh;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem; color: var(--muted);
+    letter-spacing: 2px;
+  }
+
+  /* ─── TOAST ─── */
+  #toast {
+    position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%);
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: .75rem 1.5rem;
+    font-size: .9rem; color: var(--text);
+    box-shadow: 0 4px 20px #0008;
+    z-index: 9999;
+    opacity: 0; transition: opacity .2s;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  #toast.show { opacity: 1; }
+
+  /* ─── EMPTY ─── */
+  .empty { color: var(--muted); font-size: .9rem; padding: 2rem 0; text-align: center; }
+
+  /* ─── RESPONSIVE ─── */
+  @media(max-width:600px) {
+    header { padding: .6rem 1rem; }
+    main { padding: 1rem; }
+    .logo { font-size: 1.3rem; }
+    .teams-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: repeat(2,1fr); }
+  }
+</style>
+</head>
+<body>
+
+<div id="loading">CARGANDO…</div>
+
+<!-- AUTH SCREEN -->
+<div id="auth-screen" style="display:none">
+  <div class="auth-box">
+    <h1>ÁLBUM<br><span>MUNDIAL</span><br>2026</h1>
+    <p>Rastrea tus láminas, registra repetidas<br>y coordina intercambios con tu grupo.</p>
+    <button class="btn-google" onclick="signIn()">
+      <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+      Continuar con Google
+    </button>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <header>
+    <div class="logo">ÁLBUM <span>MUNDIAL 2026</span></div>
+    <div class="header-right">
+      <div class="user-chip">
+        <img id="user-photo" src="" alt="">
+        <span id="user-name"></span>
+      </div>
+      <button class="btn-signout" onclick="signOut()">Salir</button>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('album')">📖 Mi Álbum</button>
+    <button class="tab-btn" onclick="switchTab('exchange')">🔄 Intercambio</button>
+    <button class="tab-btn" onclick="switchTab('stats')">📊 Estadísticas</button>
+  </div>
+
+  <main>
+    <!-- ALBUM TAB -->
+    <div id="tab-album">
+      <div class="progress-bar-wrap">
+        <div class="progress-header">
+          <span class="progress-label">Progreso total del álbum</span>
+          <div>
+            <span class="progress-count" id="prog-count">0 <span>/ 980</span></span>
+          </div>
+        </div>
+        <div class="bar"><div class="bar-fill" id="prog-bar" style="width:0%"></div></div>
+        <div style="font-size:.8rem;color:var(--muted);margin-top:.5rem" id="prog-pct">0% completado</div>
+      </div>
+
+      <div class="toolbar">
+        <input class="search-input" type="search" placeholder="Buscar equipo o jugador…" oninput="filterTeams(this.value)" id="search-in">
+        <button class="filter-btn active" onclick="setFilter('all',this)">Todos</button>
+        <button class="filter-btn" onclick="setFilter('missing',this)">Me faltan</button>
+        <button class="filter-btn" onclick="setFilter('complete',this)">Completos</button>
+        <button class="filter-btn" onclick="setFilter('repeat',this)">Repetidas</button>
+      </div>
+
+      <div class="teams-grid" id="teams-grid"></div>
+    </div>
+
+    <!-- EXCHANGE TAB -->
+    <div id="tab-exchange" style="display:none">
+      <div class="exchange-section">
+        <h2>Miembros del grupo</h2>
+        <div class="members-grid" id="members-grid"></div>
+      </div>
+      <div class="exchange-section">
+        <h2>Mis repetidas — lista para compartir</h2>
+        <div id="my-repeats-list"></div>
+        <button class="export-btn" onclick="exportRepeats()">
+          📋 Copiar lista para WhatsApp
+        </button>
+      </div>
+      <div class="exchange-section">
+        <h2>Matches de intercambio</h2>
+        <p style="color:var(--muted);font-size:.85rem;margin-bottom:1rem">Láminas que otros necesitan y tú tienes repetidas, o viceversa.</p>
+        <div id="matches-list"></div>
+      </div>
+    </div>
+
+    <!-- STATS TAB -->
+    <div id="tab-stats" style="display:none">
+      <div class="stats-grid" id="stats-grid"></div>
+      <div id="team-progress-list"></div>
+    </div>
+  </main>
+</div>
+
+<!-- CONTEXT MENU -->
+<div id="ctx-menu">
+  <div class="ctx-item" onclick="ctxAction('have')"><span class="ctx-icon">✅</span> Tengo esta lámina</div>
+  <div class="ctx-item" onclick="ctxAction('repeat')"><span class="ctx-icon">📌</span> Marcar como repetida</div>
+  <div class="ctx-sep"></div>
+  <div class="ctx-item" onclick="ctxAction('none')"><span class="ctx-icon">✖</span> Quitar</div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- FIREBASE SDK -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut as fbSignOut, onAuthStateChanged }
+  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { getFirestore, doc, setDoc, getDoc, onSnapshot, collection, getDocs }
+  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+// ══════════════════════════════════════════════════════
+//  ⚠️  CONFIGURA AQUÍ TU FIREBASE  ⚠️
+//  1. Ve a https://console.firebase.google.com
+//  2. Crea un proyecto → Web app
+//  3. Pega aquí el objeto firebaseConfig que te dan
+// ══════════════════════════════════════════════════════
+const firebaseConfig = {
+  apiKey: "AIzaSyApkTnie1MS1dg-67oCbePjw-WPQvaUWlk",
+  authDomain: "mundial2026-9286e.firebaseapp.com",
+  projectId: "mundial2026-9286e",
+  storageBucket: "mundial2026-9286e.firebasestorage.app",
+  messagingSenderId: "713311194755",
+  appId: "1:713311194755:web:ba4a4b3e62a53cea8355b6"
+};
+// ══════════════════════════════════════════════════════
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+// ─── STICKER DATABASE ───────────────────────────────────
+// Formato: { id, name, foil, team, teamName }
+const STICKERS = [];
+
+function addTeam(code, name, players) {
+  STICKERS.push({ id: `${code}1`, name: `Logo ${name}`, foil: true, team: code, teamName: name });
+  players.forEach((p, i) => {
+    const n = i + 2;
+    const isFoil = (n === 2 && code !== 'FWC'); // team logo only foil
+    STICKERS.push({ id: `${code}${n}`, name: p, foil: false, team: code, teamName: name });
+  });
+}
+
+// Special FWC stickers
+const FWC = [
+  {id:'00',  name:'Logo Panini',foil:true, team:'FWC',teamName:'Introducción'},
+  {id:'FWC1',name:'Official Emblem',foil:true,team:'FWC',teamName:'Introducción'},
+  {id:'FWC2',name:'Official Emblem',foil:true,team:'FWC',teamName:'Introducción'},
+  {id:'FWC3',name:'Official Mascots',foil:true,team:'FWC',teamName:'Introducción'},
+  {id:'FWC4',name:'Official Slogan',foil:true,team:'FWC',teamName:'Introducción'},
+  {id:'FWC5',name:'Official Ball',foil:true,team:'FWC',teamName:'Introducción'},
+  {id:'FWC6',name:'Canada - Host Countries',foil:true,team:'FWC',teamName:'Introducción'},
+  {id:'FWC7',name:'Mexico - Host Countries',foil:true,team:'FWC',teamName:'Introducción'},
+  {id:'FWC8',name:'USA - Host Countries',foil:true,team:'FWC',teamName:'Introducción'},
+  {id:'FWC9', name:'Italy 1934 - FIFA Museum',foil:true,team:'FWC',teamName:'Museo FIFA'},
+  {id:'FWC10',name:'Uruguay 1950 - FIFA Museum',foil:true,team:'FWC',teamName:'Museo FIFA'},
+  {id:'FWC11',name:'West Germany 1954 - FIFA Museum',foil:true,team:'FWC',teamName:'Museo FIFA'},
+  {id:'FWC12',name:'Brazil 1962 - FIFA Museum',foil:true,team:'FWC',teamName:'Museo FIFA'},
+  {id:'FWC13',name:'West Germany 1974 - FIFA Museum',foil:true,team:'FWC',teamName:'Museo FIFA'},
+  {id:'FWC14',name:'Argentina 1986 - FIFA Museum',foil:true,team:'FWC',teamName:'Museo FIFA'},
+  {id:'FWC15',name:'Brazil 1994 - FIFA Museum',foil:true,team:'FWC',teamName:'Museo FIFA'},
+  {id:'FWC16',name:'Brazil 2002 - FIFA Museum',foil:true,team:'FWC',teamName:'Museo FIFA'},
+  {id:'FWC17',name:'Italy 2006 - FIFA Museum',foil:true,team:'FWC',teamName:'Museo FIFA'},
+  {id:'FWC18',name:'Germany 2014 - FIFA Museum',foil:true,team:'FWC',teamName:'Museo FIFA'},
+  {id:'FWC19',name:'Argentina 2022 - FIFA Museum',foil:true,team:'FWC',teamName:'Museo FIFA'},
+];
+FWC.forEach(s => STICKERS.push(s));
+
+const TEAMS = [
+  ['MEX','México',['Luis Malagón','Johan Vasquez','Jorge Sánchez','Cesar Montes','Jesus Gallardo','Israel Reyes','Diego Lainez','Carlos Rodriguez','Edson Alvarez','Orbelin Pineda','Marcel Ruiz','Team Photo','Érick Sánchez','Hirving Lozano','Santiago Giménez','Raúl Jiménez','Alexis Vega','Roberto Alvarado','Cesar Huerta']],
+  ['RSA','Sudáfrica',['Ronwen Williams','Sipho Chaine','Aubrey Modiba','Samukele Kabini','Mbekezeli Mbokazi','Khulumani Ndamane','Siyabonga Ngezana','Khuliso Mudau','Nkosinathi Sibisi','Teboho Mokoena','Thalente Mbatha','Team Photo','Bathasi Aubaas','Yaya Sithole','Sipho Mbule','Lyle Foster','Iqraam Rayners','Mohau Nkota','Oswin Appollis']],
+  ['KOR','Corea del Sur',['Hyeon-woo Jo','Seung-Gyu Kim','Min-jae Kim','Yu-min Cho','Young-woo Seol','Han-beom Lee','Tae-seok Lee','Myung-jae Lee','Jae-sung Lee','In-beom Hwang','Kang-in Lee','Team Photo','Seung-ho Paik','Jens Castrop','Dongg-yeong Lee','Gue-sung Cho','Heung-min Son','Hee-chan Hwang','Hyeon-Gyu Oh']],
+  ['CZE','Chequia',['Matej Kovar','Jindrich Stanek','Ladislav Krejci','Vladimir Coufal','Jaroslav Zeleny','Tomas Holes','David Zima','Michal Sadilek','Lukas Provod','Lukas Cerv','Tomas Soucek','Team Photo','Pavel Sulc','Matej Vydra','Vasil Kusej','Tomas Chory','Vaclav Cerny','Adam Hlozek','Patrik Schick']],
+  ['CAN','Canadá',['Dayne St.Clair','Alphonso Davies','Alistair Johnston','Samuel Adekugbe','Riche Larvea','Derek Cornelius','Moïse Bombito','Kamal Miller','Stephen Eustáquio','Ismaël Koné','Jonathan Osorio','Team Photo','Jacob Shaffelburg','Mathieu Choinière','Niko Sigur','Tajon Buchanan','Liam Millar','Cyle Larin','Jonathan David']],
+  ['BIH','Bosnia y Herz.',['Nikola Vasilj','Amer Dedic','Sead Kolasinac','Tarik Muharemovic','Nihad Mujakic','Nikola Katic','Amir Hadziahmetovic','Benjamin Tahirovic','Armin Gigovic','Ivan Sunjic','Ivan Basic','Team Photo','Dzenis Burnic','Esmir Bajraktarevic','Amar Memic','Ermedin Demirovic','Edin Dzeko','Samed Bazdar','Haris Tabakovic']],
+  ['QAT','Qatar',['Meshaal Barsham','Sultan Albrake','Lucas Mendes','Homam Ahmed','Boualem Khoukhi','Pedro Miguel','Tarek Salman','Mohamed Al-Mannai','Karim Boudiaf','Assim Madibo','Ahmed Fatehi','Team Photo','Mohammed Waad','Abdulaziz Hatem','Hassan Al-Haydos','Edmilson Junior','Akram Hassan Afif','Ahmed Al Ganehi','Almoez Ali']],
+  ['SUI','Suiza',['Gregor Kobel','Yvon Mvogo','Manuel Akanji','Ricardo Rodriguez','Nico Elvedi','Aurèle Amenda','Silvan Widmer','Granit Xhaka','Denis Zakaria','Remo Freuler','Fabian Rieder','Team Photo','Ardon Jashari','Johan Manzambi','Michel Aebischer','Breel Embolo','Ruben Vargas','Dan Ndoye','Zeki Amdouni']],
+  ['BRA','Brasil',['Alisson','Bento','Marquinhos','Éder Militão','Gabriel Magalhães','Danilo','Wesley','Lucas Paquetá','Casemiro','Bruno Guimarães','Luiz Henrique','Team Photo','Vinicius Júnior','Rodrygo','João Pedro','Matheus Cunha','Gabriel Martinelli','Raphinha','Estévão']],
+  ['MAR','Marruecos',['Yassine Bounou','Munir El Kajoui','Achraf Hakimi','Noussair Mazraoui','Nayef Aguerd','Roman Saiss','Jawad El Yamio','Adam Masina','Sofyan Amrabat','Azzedine Ounahi','Eliesse Ben Seghir','Team Photo','Bilal El Khannouss','Ismael Saibari','Youssef En-Nesyri','Abde Ezzalzouli','Soufiane Rahimi','Brahim Diaz','Ayoub El Kaabi']],
+  ['HAI','Haití',['Johny Placide','Carlens Arcus','Martin Expérience','Jean-Kevin Duverne','Ricardo Adé','Duke Lacroix','Garven Metusala','Hannes Delcroix','Leverton Pierre','Danley Jean Jacques','Jean-Ricner Bellegarde','Team Photo','Christopher Attys','Derrick Etienne Jr','Josue Casimir','Ruben Providence','Duckens Nazon','Louicius Deedson','Frantzdy Pierrot']],
+  ['SCO','Escocia',['Angus Gunn','Jack Hendry','Kieran Tierney','Aaron Hickey','Andrew Robertson','Scott McKenna','John Souttar','Anthony Ralston','Grant Hanley','Scott McTominay','Billy Gilmour','Team Photo','Lewis Ferguson','Ryan Christie','Kenny McLean','John McGinn','Lyndon Dykes','Che Adams','Ben Gannon-Doak']],
+  ['USA','Estados Unidos',['Math Freese','Chris Richards','Tim Ream','Mark McKenzie','Alex Freeman','Antonee Robinson','Tyler Adams','Tanner Tessmann','Weston McKenny','Christian Roldan','Timothy Weah','Team Photo','Diego Luna','Malik Tillman','Christian Pulisic','Brenden Aaronson','Ricardo Pepi','Haji Wright','Folarin Balogun']],
+  ['PAR','Paraguay',['Roberto Fernandez','Orlando Gill','Gustavo Gomez','Fabián Balbuena','Juan José Cáceres','Omar Alderete','Junior Alonso','Mathías Villasanti','Diego Gomez','Damián Bobadilla','Andres Cubas','Team Photo','Matias Galarza Fonda','Julio Enciso','Alejandro Romero Gamarra','Miguel Almirón','Ramon Sosa','Angel Romero','Antonio Sanabria']],
+  ['AUS','Australia',['Mathew Ryan','Joe Gauci','Harry Souttar','Alessandro Circati','Jordan Bos','Aziz Behich','Cameron Burgess','Lewis Miller','Milos Degenek','Jackson Irvine','Riley McGree','Team Photo','Aiden O\'Neill','Connor Metcalfe','Patrick Yazbek','Craig Goodwin','Kusini Vengi','Nestory Irankunda','Mohamed Touré']],
+  ['TUR','Turquía',['Ugurcan Cakir','Mert Muldur','Zeki Celik','Abdulkerim Bardakci','Caglar Soyuncu','Merih Demiral','Ferdi Kadioglu','Kaan Ayhan','Ismail Yuksek','Hakan Calhanoglu','Orkun Kokcu','Team Photo','Arda Guler','Irfan Can Kahveci','Yunus Akgun','Can Uzun','Baris Alper Yilmaz','Kerem Akturkoglu','Kenan Yildiz']],
+  ['GER','Alemania',['Marc-André ter Stegen','Jonathan Tah','David Raum','Nico Schlotterbeck','Antonio Rüdiger','Waldemar Anton','Ridle Baku','Maximilian Mittelstadt','Joshua Kimmich','Florian Wirtz','Felix Nmecha','Team Photo','Leon Goretzka','Jamal Musiala','Serge Gnabry','Kai Havertz','Leroy Sane','Karim Adeyemi','Nick Woltemade']],
+  ['CUW','Curaçao',['Eloy Room','Armando Obispo','Sherel Floranus','Jurien Gaari','Joshua Brenet','Roshon Van Eijma','Shurandy Sambo','Livano Comenencia','Godfried Roemeratoe','Juninho Bacuna','Leandro Bacuna','Team Photo','Tahith Chong','Kenji Gorre','Jearl Margaritha','Jurgen Locadia','Jeremy Antonisse','Gervane Kastaneer','Sontje Hansen']],
+  ['CIV','Costa de Marfil',['Yahia Fofana','Ghislain Konan','Wilfried Singo','Odilon Kossounou','Evan Ndicka','Willy Boly','Emmanuel Agbadou','Ousmane Diomande','Franck Kessie','Seko Fofana','Ibrahim Sangare','Team Photo','Jean-Philippe Gbamin','Amad Diallo','Sébastien Haller','Simon Adingra','Yan Diomande','Evann Guessand','Oumar Diakite']],
+  ['ECU','Ecuador',['Hernán Galíndez','Gonzalo Valle','Piero Hincapié','Pervis Estupiñán','Willian Pacho','Ángelo Preciado','Joel Ordóñez','Moises Caicedo','Alan Franco','Kendry Paez','Pedro Vite','Team Photo','John Veboah','Leonardo Campana','Gonzalo Plata','Nilson Angulo','Alan Minda','Kevin Rodriguez','Enner Valencia']],
+  ['NED','Países Bajos',['Bart Verbruggen','Virgil van Dijk','Micky van de Ven','Jurrien Timber','Denzel Dumfries','Nathan Aké','Jeremie Frimpong','Jan Paul van Hecke','Tijjani Reijnders','Ryan Gravenberch','Teun Koopmeiners','Team Photo','Frenkie de Jong','Xavi Simons','Justin Kluivert','Memphis Depay','Donyell Malen','Wout Weghorst','Cody Gakpo']],
+  ['JPN','Japón',['Zion Suzuki','Henry Heroki Mochizuki','Ayumu Seko','Junnosuke Suzuki','Shogo Taniguchi','Tsuyoshi Watanabe','Kaishu Sano','Yuki Soma','Ao Tanaka','Daichi Kamada','Takefusa Kubo','Team Photo','Ritsu Doan','Keito Nakamura','Takumi Minamino','Shuto Machino','Junya Ito','Koki Ogawa','Ayase Ueda']],
+  ['SWE','Suecia',['Victor Johansson','Isak Hien','Gabriel Gudmundsson','Emil Holm','Victor Nilsson Lindelöf','Gustaf Lagerbielke','Lucas Bergvall','Hugo Larsson','Jesper Karlström','Yasin Ayari','Mattias Svanberg','Team Photo','Daniel Svensson','Ken Sema','Roony Bardghji','Dejan Kulusevski','Anthony Elanga','Alexander Isak','Viktor Gyökeres']],
+  ['TUN','Túnez',['Bechir Ben Said','Aymen Dahmen','Yan Valery','Montassar Talbi','Yassine Meriah','Ali Abdi','Dylan Bronn','Ellyes Skhiri','Aissa Laidouni','Ferjani Sassi','Mohamed Ali Ben Romdhane','Team Photo','Hannibal Mejbri','Elias Achouri','Elias Saad','Hazem Mastouri','Ismael Gharbi','Sayfallah Ltaief','Naim Sliti']],
+  ['BEL','Bélgica',['Thibaut Courtois','Arthur Theate','Timothy Castagne','Zeno Debast','Brandon Mechele','Maxim De Cuyper','Thomas Meunier','Youri Tielemans','Amadou Onana','Nicolas Raskin','Alexis Saelemaekers','Team Photo','Hans Vanaken','Kevin De Bruyne','Jérémy Doku','Charles De Ketelaere','Leandro Trossard','Loïs Openda','Romelu Lukaku']],
+  ['EGY','Egipto',['Mohamed El Shenawy','Mohamed Hany','Mohamed Hamdy','Yasser Ibrahim','Khaled Sobhi','Ramy Rabia','Hossam Abdelmaguid','Ahmed Fatouh','Marwan Attia','Zizo','Hamdy Fathy','Team Photo','Mohamed Lasheen','Emam Ashour','Osama Faisal','Mohamed Salah','Mostafa Mohamed','Trezeguet','Omar Marmoush']],
+  ['IRN','Irán',['Alireza Beiranvand','Morteza Pouraliganji','Ehsan Hajsafi','Milad Mohammadi','Shojae Khalilzadeh','Ramin Rezaeian','Hossein Kanaani','Sadegh Moharrami','Saleh Hardani','Saeed Ezatolahi','Saman Ghoddos','Team Photo','Omid Noorafkan','Roozbeh Cheshmi','Mohammad Mohebi','Sardar Azmoun','Mehdi Taremi','Alireza Jahanbakhsh','Ali Gholizadeh']],
+  ['NZL','Nueva Zelanda',['Max Crocombe Payne','Alex Paulsen','Michael Boxall','Liberato Cacace','Tim Payne','Tyler Bindon','Francis de Vries','Finn Surman','Joe Bell','Sarpreet Singh','Ryan Thomas','Team Photo','Matthew Garbett','Marko Stamenić','Ben Old','Chris Wood','Elijah Just','Callum McCowatt','Kosta Barbarouses']],
+  ['ESP','España',['Unai Simon','Robin Le Normand','Aymeric Laporte','Dean Huijsen','Pedro Porro','Dani Carvajal','Marc Cucurella','Martín Zubimendi','Rodri','Pedri','Fabian Ruiz','Team Photo','Mikel Merino','Lamine Yamal','Dani Olmo','Nico Williams','Ferran Torres','Álvaro Morata','Mikel Oyarzabal']],
+  ['CPV','Cabo Verde',['Vozinha','Logan Costa','Pico','Diney','Steven Moreira','Wagner Pina','Joao Paulo','Yannick Semedo','Kevin Pina','Patrick Andrade','Jamiro Monteiro','Team Photo','Deroy Duarte','Garry Rodrigues','Jovane Cabral','Ryan Mendes','Dailon Livramento','Willy Semedo','Bebe']],
+  ['KSA','Arabia Saudita',['Nawaf Alaqidi','Abdulrahman Al-Sanbi','Saud Abdulhamid','Nawaf Bouwashl','Jihad Thakri','Moteb Al-Harbi','Hassan Altambakti','Musab Aljuwayr','Ziyad Aljohani','Abdullah Alkhaibari','Nasser Aldawsari','Team Photo','Saleh Abu Alshamat','Marwan Alsahafi','Salem Aldawsari','Abdulrahman Al-Aboud','Feras Akbrikan','Saleh Alshehri','Abdullah Al-Hamdan']],
+  ['URU','Uruguay',['Sergio Rochet','Santiago Mele','Ronald Araujo','José María Giménez','Sebastian Caceres','Mathias Olivera','Guillermo Varela','Nahitan Nandez','Federico Valverde','Giorgian De Arrascaeta','Rodrigo Bentancur','Team Photo','Manuel Ugarte','Nicolás de la Cruz','Maxi Araujo','Darwin Núñez','Federico Viñas','Rodrigo Aguirre','Facundo Pellistri']],
+  ['FRA','Francia',['Mike Maignan','Theo Hernandez','William Saliba','Jules Kounde','Ibrahima Konate','Dayot Upamecano','Lucas Digne','Aurélien Tchouaméni','Eduardo Camavinga','Manu Kone','Adrien Rabiot','Team Photo','Michael Olise','Ousmane Dembele','Bradley Barcola','Désiré Doué','Kingsley Coman','Hugo Ekitike','Kylian Mbappe']],
+  ['SEN','Senegal',['Edouard Mendy','Yehvann Diouf','Moussa Niakhaté','Abdoulaye Seck','Ismail Jakobs','El Hadji Malick Diouf','Kalidou Koulibaly','Idrissa Gana Gueye','Pape Matar Sarr','Pape Gueye','Habib Diarra','Team Photo','Lamine Camara','Sadio Mane','Ismaïla Sarr','Boulaye Dia','Iliman Ndiaye','Nicolas Jackson','Krepin Diatta']],
+  ['IRQ','Irak',['Jalal Hassan','Rebin Sulaka','Hussein Ali','Akam Hashem','Merchas Doski','Zaid Tahseen','Manaf Younis','Zidane Iqbal','Amir Al-Ammari','Ibrahim Bavesh','Ali Jasim','Team Photo','Youssef Amyn','Aimar Sher','Marko Farji','Osama Rashid','Ali Al-Hamadi','Aymen Hussein','Mohanad Ali']],
+  ['NOR','Noruega',['Orjan Nyland','Julian Ryerson','Leo Ostigård','Kristoffer Vassbakk Ajer','Marcus Holmgren Pedersen','David Møller Wolfe','Torbjørn Heggem','Morten Thorsby','Martin Ødegaard','Sander Berge','Andreas Schjelderup','Team Photo','Patrick Berg','Erling Haaland','Alexander Sørloth','Aron Dønnum','Jorgen Strand Larsen','Antonio Nusa','Oscar Bobb']],
+  ['ARG','Argentina',['Emiliano Martinez','Nahuel Molina','Cristian Romero','Nicolas Otamendi','Nicolas Tagliafico','Leonardo Balerdi','Enzo Fernandez','Alexis Mac Allister','Rodrigo De Paul','Exequiel Palacios','Leandro Paredes','Team Photo','Nico Paz','Franco Mastantuono','Nico Gonzalez','Lionel Messi','Lautaro Martinez','Julian Alvarez','Giuliano Simeone']],
+  ['ALG','Argelia',['Alexis Guendouz','Ramy Bensebaini','Youcef Atal','Rayan Aït-Nouri','Mohamed Amine Tougai','Aïssa Mandi','Ismael Bennacer','Houssem Aquar','Hicham Boudaoui','Ramiz Zerrouki','Nabil Bentalab','Team Photo','Farés Chaibi','Riyad Mahrez','Said Benrahma','Anis Hadj Moussa','Amine Gouiri','Baghdad Bounedjah','Mohammed Amoura']],
+  ['AUT','Austria',['Alexander Schlager','Patrick Pentz','David Alaba','Kevin Danso','Philipp Lienhart','Stefan Posch','Phillipp Mwene','Alexander Prass','Xaver Schlager','Marcel Sabitzer','Konrad Laimer','Team Photo','Florian Grillitsch','Nicolas Seiwald','Romano Schmid','Patrick Wimmer','Christoph Baumgartner','Michael Gregoritsch','Marko Arnautović']],
+  ['JOR','Jordania',['Yazeed Abulaila','Ihsan Haddad','Mohammad Abu Hashish','Yazan Al-Arab','Abdallah Nasib','Saleem Obaid','Mohammad Abualnadi','Ibrahim Saadeh','Nizar Al-Rashdan','Noor Al-Rawabdeh','Mohannad Abu Taha','Team Photo','Amer Jamous','Musa Al-Taamari','Yazan Al-Naimat','Mahmoud Al-Mardi','Ali Olwan','Mohammad Abu Zrayq','Ibrahim Sabra']],
+  ['POR','Portugal',['Diogo Costa','Jose Sa','Ruben Dias','João Cancelo','Diogo Dalot','Nuno Mendes','Gonçalo Inácio','Bernardo Silva','Bruno Fernandes','Ruben Neves','Vitinha','Team Photo','João Neves','Cristiano Ronaldo','Francisco Trincao','João Felix','Gonçalo Ramos','Pedro Neto','Rafael Leão']],
+  ['COD','Congo DR',['Lionel Mpasi','Aaron Wan-Bissaka','Axel Tuanzebe','Arthur Masuaku','Chancel Mbemba','Joris Kayembe','Charles Pickel','Ngal\'ayel Mukau','Edo Kayembe','Samuel Moutoussamy','Noah Sadiki','Team Photo','Théo Bongonda','Meschak Elia','Yoane Wissa','Brian Cipenga','Fiston Mayele','Cédric Bakambu','Nathanaël Mbuku']],
+  ['UZB','Uzbekistán',['Utkir Yusupov','Farrukh Savfiev','Sherzod Nasrullaev','Umar Eshmurodov','Husniddin Aliqulov','Rustamjon Ashurmatov','Khojiakbar Alijonov','Abdukodir Khusanov','Odiljon Hamrobekov','Otabek Shukurov','Jamshid Iskanderov','Team Photo','Azizbek Turgunboev','Khojimat Erkinov','Eldor Shomurodov','Oston Urunov','Jaloliddin Masharipov','Igor Sergeev','Abbosbek Fayzullaev']],
+  ['COL','Colombia',['Camilo Vargas','David Ospina','Dávinson Sánchez','Yerry Mina','Daniel Munoz','Johan Mojica','Jhon Lucumí','Santiago Arias','Jefferson Lerma','Kevin Castaño','Richard Rios','Team Photo','James Rodriguez','Juan Fernando Quintero','Jorge Carrascal','Jon Arias','Jhon Cordova','Luis Suarez','Luis Diaz']],
+  ['ENG','Inglaterra',['Jordan Pickford','John Stones','Marc Guéhi','Ezri Konsa','Trent Alexander-Arnold','Reece James','Dan Burn','Jordan Henderson','Declan Rice','Jude Bellingham','Cole Palmer','Team Photo','Morgan Rogers','Anthony Gordon','Phil Foden','Bukayo Saka','Harry Kane','Marcus Rashford','Ollie Watkins']],
+  ['CRO','Croacia',['Dominik Livaković','Duje Caleta-Car','Josko Gvardiol','Josip Stanišić','Luka Vušković','Josip Sutalo','Kristijan Jakic','Luka Modrić','Mateo Kovacic','Martin Baturina','Lovro Majer','Team Photo','Mario Pasalic','Petar Sucic','Ivan Perišić','Marco Pasalic','Ante Budimir','Andrej Kramarić','Franjo Ivanovic']],
+  ['GHA','Ghana',['Lawrence Ati Zigi','Tariq Lamptey','Mohammed Salisu','Alidu Seidu','Alexander Djiku','Gideon Mensah','Caleb Yirenkyi','Abdul Issahaku Fatawu','Thomas Partey','Salis Abdul Samed','Kamaldeen Sulemana','Team Photo','Mohammed Kudus','Inaki Williams','Jordan Ayew','Andrew Ayew','Joseph Paintsil','Osman Bukari','Antoine Semenyo']],
+  ['PAN','Panamá',['Orlando Mosquera','Luis Mejia','Fidel Escobar','Andres Andrade','Michael Amir Murillo','Eric Davis','Jose Cordoba','Cesar Blackman','Cristian Martinez','Aníbal Godoy','Adalberto Carrasquilla','Team Photo','Édgar Bárcenas','Carlos Harvey','Ismael Díaz','Jose Fajardo','Cecilio Waterman','Jose Luiz Rodriguez','Alberto Quintero']],
+];
+
+TEAMS.forEach(([code, name, players]) => addTeam(code, name, players));
+
+// Build lookup maps
+const STICKER_MAP = {};
+STICKERS.forEach(s => STICKER_MAP[s.id] = s);
+
+// Group stickers by team
+const TEAM_STICKERS = {};
+STICKERS.forEach(s => {
+  if (!TEAM_STICKERS[s.team]) TEAM_STICKERS[s.team] = [];
+  TEAM_STICKERS[s.team].push(s);
+});
+
+// Team names for display
+const TEAM_NAMES = { FWC: 'Introducción + Museo' };
+TEAMS.forEach(([code, name]) => TEAM_NAMES[code] = name);
+
+// ─── STATE ──────────────────────────────────────────────
+let currentUser = null;
+let userCollection = {}; // { stickerId: 'owned' | 'repeat' | 'repeat2' ... }
+let allUsersData = {};   // { uid: { name, photo, collection } }
+let activeFilter = 'all';
+let searchQuery = '';
+let ctxStickerEl = null;
+let ctxStickerId = null;
+let unsubscribeSnapshot = null;
+let unsubscribeAll = null;
+
+// ─── AUTH HELPERS ───────────────────────────────────────
+window.signIn = async () => {
+  const provider = new GoogleAuthProvider();
+  try { await signInWithPopup(auth, provider); }
+  catch(e) { alert('Error al iniciar sesión: ' + e.message); }
+};
+window.signOut = () => fbSignOut(auth);
+
+onAuthStateChanged(auth, async (user) => {
+  document.getElementById('loading').style.display = 'none';
+  if (user) {
+    currentUser = user;
+    document.getElementById('auth-screen').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+    document.getElementById('user-name').textContent = user.displayName?.split(' ')[0] || 'Usuario';
+    document.getElementById('user-photo').src = user.photoURL || '';
+
+    // Save user profile
+    await setDoc(doc(db, 'users', user.uid), {
+      name: user.displayName,
+      photo: user.photoURL,
+      email: user.email,
+    }, { merge: true });
+
+    // Subscribe to own collection
+    subscribeOwn();
+    subscribeAll();
+
+    switchTab('album');
+  } else {
+    currentUser = null;
+    document.getElementById('auth-screen').style.display = 'flex';
+    document.getElementById('app').style.display = 'none';
+    if (unsubscribeSnapshot) unsubscribeSnapshot();
+    if (unsubscribeAll) unsubscribeAll();
+  }
+});
+
+function subscribeOwn() {
+  if (unsubscribeSnapshot) unsubscribeSnapshot();
+  const ref = doc(db, 'collections', currentUser.uid);
+  unsubscribeSnapshot = onSnapshot(ref, (snap) => {
+    userCollection = snap.exists() ? (snap.data().stickers || {}) : {};
+    refreshAlbumUI();
+    refreshStatsUI();
+  });
+}
+
+function subscribeAll() {
+  if (unsubscribeAll) unsubscribeAll();
+  const ref = collection(db, 'users');
+  unsubscribeAll = onSnapshot(ref, async () => {
+    // Load all users' collections
+    const usersSnap = await getDocs(collection(db, 'users'));
+    const colSnap = await getDocs(collection(db, 'collections'));
+    const colMap = {};
+    colSnap.forEach(d => colMap[d.id] = d.data().stickers || {});
+
+    allUsersData = {};
+    usersSnap.forEach(d => {
+      if (d.id !== currentUser.uid) {
+        allUsersData[d.id] = { ...d.data(), collection: colMap[d.id] || {} };
+      }
+    });
+    refreshExchangeUI();
+  });
+}
+
+// ─── SAVE ────────────────────────────────────────────────
+async function saveCollection() {
+  if (!currentUser) return;
+  await setDoc(doc(db, 'collections', currentUser.uid), { stickers: userCollection });
+}
+
+// ─── STICKER ACTIONS ─────────────────────────────────────
+function setStickerState(id, state) {
+  if (state === 'none') delete userCollection[id];
+  else userCollection[id] = state;
+  saveCollection();
+  renderSticker(id);
+  refreshProgress();
+}
+
+// ─── RENDER ──────────────────────────────────────────────
+function renderAlbum() {
+  const grid = document.getElementById('teams-grid');
+  grid.innerHTML = '';
+
+  const teamOrder = ['FWC', ...TEAMS.map(t=>t[0])];
+
+  teamOrder.forEach(code => {
+    const stickers = TEAM_STICKERS[code];
+    if (!stickers) return;
+
+    // Apply search / filter
+    const name = TEAM_NAMES[code] || code;
+    const q = searchQuery.toLowerCase();
+    if (q && !name.toLowerCase().includes(q) && !code.toLowerCase().includes(q) &&
+        !stickers.some(s => s.name.toLowerCase().includes(q))) return;
+
+    const owned = stickers.filter(s => userCollection[s.id]).length;
+    const repeats = stickers.filter(s => userCollection[s.id] === 'repeat').length;
+    const total = stickers.length;
+    const pct = Math.round(owned / total * 100);
+    const complete = owned === total;
+    const hasRepeat = repeats > 0;
+    const hasMissing = owned < total;
+
+    if (activeFilter === 'missing' && !hasMissing) return;
+    if (activeFilter === 'complete' && !complete) return;
+    if (activeFilter === 'repeat' && !hasRepeat) return;
+
+    const card = document.createElement('div');
+    card.className = 'team-card';
+    card.dataset.team = code;
+
+    card.innerHTML = `
+      <div class="team-card-header">
+        <div>
+          <div class="team-name">${name}</div>
+          <div class="team-code">${code}</div>
+        </div>
+        <div class="team-progress-txt">${owned}/${total}</div>
+      </div>
+      <div class="team-bar"><div class="team-bar-fill" style="width:${pct}%"></div></div>
+      <div class="team-stickers" id="stickers-${code}"></div>
+    `;
+    grid.appendChild(card);
+
+    const stickersDiv = card.querySelector(`#stickers-${code}`);
+    stickers.forEach(s => {
+      const el = createStickerEl(s);
+      stickersDiv.appendChild(el);
+    });
+  });
+}
+
+function createStickerEl(s) {
+  const el = document.createElement('div');
+  el.className = 'sticker' + (s.foil ? ' foil' : '');
+  el.id = `sticker-${s.id}`;
+  el.dataset.id = s.id;
+  el.title = `${s.id} — ${s.name}`;
+  updateStickerEl(el, s.id);
+  el.addEventListener('click', () => quickToggle(s.id, el));
+  el.addEventListener('contextmenu', (e) => { e.preventDefault(); openCtx(e, s.id, el); });
+  return el;
+}
+
+function updateStickerEl(el, id) {
+  const state = userCollection[id];
+  el.classList.remove('owned','repeat');
+  const badge = el.querySelector('.repeat-badge');
+  if (badge) badge.remove();
+
+  if (state === 'owned') {
+    el.classList.add('owned');
+    el.textContent = '✓';
+  } else if (state && state.startsWith('repeat')) {
+    el.classList.add('owned','repeat');
+    const count = parseInt(state.replace('repeat','')) || 1;
+    el.textContent = '✓';
+    const b = document.createElement('span');
+    b.className = 'repeat-badge';
+    b.textContent = count + 1;
+    el.appendChild(b);
+  } else {
+    el.textContent = id.replace(/[A-Z]+/g,'');
+  }
+}
+
+function renderSticker(id) {
+  const el = document.getElementById(`sticker-${id}`);
+  if (el) updateStickerEl(el, id);
+}
+
+function refreshProgress() {
+  const owned = Object.keys(userCollection).length;
+  const pct = Math.round(owned / 980 * 100);
+  document.getElementById('prog-count').innerHTML = `${owned} <span>/ 980</span>`;
+  document.getElementById('prog-bar').style.width = pct + '%';
+  document.getElementById('prog-pct').textContent = `${pct}% completado`;
+
+  // Update team bars
+  Object.keys(TEAM_STICKERS).forEach(code => {
+    const stickers = TEAM_STICKERS[code];
+    const owned = stickers.filter(s => userCollection[s.id]).length;
+    const pct = Math.round(owned/stickers.length*100);
+    const bar = document.querySelector(`#stickers-${code}`)?.parentElement?.querySelector('.team-bar-fill');
+    if (bar) bar.style.width = pct + '%';
+    const txt = document.querySelector(`#stickers-${code}`)?.parentElement?.parentElement?.querySelector('.team-progress-txt');
+    if (txt) txt.textContent = `${owned}/${stickers.length}`;
+  });
+}
+
+function refreshAlbumUI() {
+  renderAlbum();
+  refreshProgress();
+}
+
+// Quick click: none → owned → repeat → none
+function quickToggle(id, el) {
+  const cur = userCollection[id];
+  if (!cur) setStickerState(id, 'owned');
+  else if (cur === 'owned') setStickerState(id, 'repeat');
+  else setStickerState(id, 'none');
+}
+
+// ─── CONTEXT MENU ─────────────────────────────────────────
+function openCtx(e, id, el) {
+  ctxStickerId = id;
+  ctxStickerEl = el;
+  const menu = document.getElementById('ctx-menu');
+  menu.style.display = 'block';
+  const x = Math.min(e.clientX, window.innerWidth - 200);
+  const y = Math.min(e.clientY, window.innerHeight - 140);
+  menu.style.left = x + 'px';
+  menu.style.top = y + 'px';
+}
+
+window.ctxAction = (action) => {
+  if (!ctxStickerId) return;
+  if (action === 'have') setStickerState(ctxStickerId, 'owned');
+  else if (action === 'repeat') {
+    const cur = userCollection[ctxStickerId];
+    if (!cur) setStickerState(ctxStickerId, 'repeat');
+    else if (cur === 'owned') setStickerState(ctxStickerId, 'repeat');
+    else if (cur === 'repeat') setStickerState(ctxStickerId, 'repeat2');
+    else {
+      const n = parseInt(cur.replace('repeat','')) || 1;
+      setStickerState(ctxStickerId, 'repeat' + (n+1));
+    }
+  } else if (action === 'none') {
+    setStickerState(ctxStickerId, 'none');
+  }
+  document.getElementById('ctx-menu').style.display = 'none';
+  toast('Actualizado');
+};
+
+document.addEventListener('click', () => {
+  document.getElementById('ctx-menu').style.display = 'none';
+});
+
+// ─── TABS ─────────────────────────────────────────────────
+window.switchTab = (tab) => {
+  document.querySelectorAll('.tab-btn').forEach((b,i) => {
+    b.classList.toggle('active', ['album','exchange','stats'][i] === tab);
+  });
+  document.getElementById('tab-album').style.display = tab === 'album' ? 'block' : 'none';
+  document.getElementById('tab-exchange').style.display = tab === 'exchange' ? 'block' : 'none';
+  document.getElementById('tab-stats').style.display = tab === 'stats' ? 'block' : 'none';
+  if (tab === 'exchange') refreshExchangeUI();
+  if (tab === 'stats') refreshStatsUI();
+};
+
+// ─── FILTER & SEARCH ─────────────────────────────────────
+window.setFilter = (f, btn) => {
+  activeFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderAlbum();
+};
+
+window.filterTeams = (q) => {
+  searchQuery = q;
+  renderAlbum();
+};
+
+// ─── EXCHANGE UI ──────────────────────────────────────────
+function refreshExchangeUI() {
+  if (document.getElementById('tab-exchange').style.display === 'none') return;
+
+  // Members
+  const grid = document.getElementById('members-grid');
+  grid.innerHTML = '';
+  Object.entries(allUsersData).forEach(([uid, data]) => {
+    const col = data.collection || {};
+    const owned = Object.keys(col).length;
+    const div = document.createElement('div');
+    div.className = 'member-card';
+    div.innerHTML = `
+      <div class="member-avatar">
+        ${data.photo ? `<img src="${data.photo}" alt="">` : '👤'}
+      </div>
+      <div>
+        <div class="member-name">${data.name || 'Usuario'}</div>
+        <div class="member-stats">${owned}/980 láminas</div>
+      </div>
+    `;
+    grid.appendChild(div);
+  });
+  if (!Object.keys(allUsersData).length) {
+    grid.innerHTML = '<div class="empty">Aún no hay otros miembros en el grupo. Comparte el link de la app.</div>';
+  }
+
+  // My repeats
+  const myRepeats = Object.entries(userCollection)
+    .filter(([id, st]) => st && st.startsWith('repeat'))
+    .map(([id]) => id);
+
+  const repeatDiv = document.getElementById('my-repeats-list');
+  if (!myRepeats.length) {
+    repeatDiv.innerHTML = '<div class="empty">No tienes láminas repetidas registradas aún.</div>';
+  } else {
+    const grouped = {};
+    myRepeats.forEach(id => {
+      const s = STICKER_MAP[id];
+      if (!s) return;
+      if (!grouped[s.team]) grouped[s.team] = [];
+      grouped[s.team].push(`${id} (${s.name})`);
+    });
+    repeatDiv.innerHTML = Object.entries(grouped).map(([team, stickers]) =>
+      `<div style="margin-bottom:.5rem">
+        <span style="color:var(--muted);font-size:.8rem;font-weight:600">${TEAM_NAMES[team] || team}</span>
+        <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:.35rem">
+          ${stickers.map(s => `<span class="match-chip">${s}</span>`).join('')}
+        </div>
+      </div>`
+    ).join('');
+  }
+
+  // Matches
+  const matchDiv = document.getElementById('matches-list');
+  matchDiv.innerHTML = '';
+
+  const myMissing = new Set(STICKERS.filter(s => !userCollection[s.id]).map(s => s.id));
+  const myRepeatSet = new Set(myRepeats);
+
+  if (!Object.keys(allUsersData).length) {
+    matchDiv.innerHTML = '<div class="empty">Sin miembros para comparar aún.</div>';
+    return;
+  }
+
+  Object.entries(allUsersData).forEach(([uid, data]) => {
+    const col = data.collection || {};
+    const theirMissing = new Set(STICKERS.filter(s => !col[s.id]).map(s => s.id));
+    const theirRepeats = new Set(Object.entries(col).filter(([,v])=>v&&v.startsWith('repeat')).map(([id])=>id));
+
+    // I can give them (my repeats they need)
+    const iCanGive = [...myRepeatSet].filter(id => theirMissing.has(id));
+    // They can give me (their repeats I need)
+    const theyCanGive = [...theirRepeats].filter(id => myMissing.has(id));
+
+    if (!iCanGive.length && !theyCanGive.length) return;
+
+    const card = document.createElement('div');
+    card.className = 'match-card';
+    card.innerHTML = `
+      <div class="match-header">
+        <div class="member-avatar" style="width:32px;height:32px;font-size:1rem">
+          ${data.photo ? `<img src="${data.photo}" alt="" style="width:32px;height:32px;border-radius:50%">` : '👤'}
+        </div>
+        <div class="member-name">${data.name || 'Usuario'}</div>
+        <div class="match-count">${iCanGive.length + theyCanGive.length} matches</div>
+      </div>
+      ${iCanGive.length ? `<div style="margin-bottom:.5rem">
+        <div style="font-size:.78rem;color:var(--green);margin-bottom:.35rem">▲ Yo le puedo dar (${iCanGive.length})</div>
+        <div class="match-stickers">${iCanGive.slice(0,20).map(id=>`<span class="match-chip">${id}</span>`).join('')}${iCanGive.length>20?`<span class="match-chip">+${iCanGive.length-20}</span>`:''}</div>
+      </div>` : ''}
+      ${theyCanGive.length ? `<div>
+        <div style="font-size:.78rem;color:var(--accent2);margin-bottom:.35rem">▼ Me puede dar (${theyCanGive.length})</div>
+        <div class="match-stickers">${theyCanGive.slice(0,20).map(id=>`<span class="match-chip">${id}</span>`).join('')}${theyCanGive.length>20?`<span class="match-chip">+${theyCanGive.length-20}</span>`:''}</div>
+      </div>` : ''}
+    `;
+    matchDiv.appendChild(card);
+  });
+
+  if (!matchDiv.children.length) {
+    matchDiv.innerHTML = '<div class="empty">Sin matches de intercambio por ahora.</div>';
+  }
+}
+
+window.exportRepeats = () => {
+  const myRepeats = Object.entries(userCollection)
+    .filter(([id, st]) => st && st.startsWith('repeat'))
+    .map(([id]) => id);
+
+  if (!myRepeats.length) { toast('No tienes repetidas'); return; }
+
+  const grouped = {};
+  myRepeats.forEach(id => {
+    const s = STICKER_MAP[id];
+    if (!s) return;
+    const teamName = TEAM_NAMES[s.team] || s.team;
+    if (!grouped[teamName]) grouped[teamName] = [];
+    grouped[teamName].push(id);
+  });
+
+  let text = `🃏 *Mis repetidas — Álbum Mundial 2026*\n\n`;
+  Object.entries(grouped).forEach(([team, ids]) => {
+    text += `*${team}:* ${ids.join(', ')}\n`;
+  });
+  text += `\n_${new Date().toLocaleDateString('es-CL')}_`;
+
+  navigator.clipboard.writeText(text).then(() => toast('✅ Lista copiada al portapapeles'));
+};
+
+// ─── STATS UI ──────────────────────────────────────────────
+function refreshStatsUI() {
+  if (document.getElementById('tab-stats').style.display === 'none') return;
+
+  const owned = Object.keys(userCollection).length;
+  const repeats = Object.values(userCollection).filter(v => v && v.startsWith('repeat')).length;
+  const missing = 980 - owned;
+  const foilOwned = STICKERS.filter(s => s.foil && userCollection[s.id]).length;
+  const foilTotal = STICKERS.filter(s => s.foil).length;
+  const completeTeams = Object.keys(TEAM_STICKERS).filter(code => {
+    const st = TEAM_STICKERS[code];
+    return st.every(s => userCollection[s.id]);
+  }).length;
+  const totalTeams = Object.keys(TEAM_STICKERS).length;
+
+  document.getElementById('stats-grid').innerHTML = `
+    <div class="stat-card"><div class="stat-number">${owned}</div><div class="stat-label">Láminas pegadas</div></div>
+    <div class="stat-card"><div class="stat-number">${missing}</div><div class="stat-label">Faltan</div></div>
+    <div class="stat-card"><div class="stat-number">${repeats}</div><div class="stat-label">Repetidas</div></div>
+    <div class="stat-card"><div class="stat-number">${foilOwned}/${foilTotal}</div><div class="stat-label">Foils</div></div>
+    <div class="stat-card"><div class="stat-number">${completeTeams}/${totalTeams}</div><div class="stat-label">Equipos completos</div></div>
+    <div class="stat-card"><div class="stat-number">${Math.round(owned/980*100)}%</div><div class="stat-label">Completado</div></div>
+  `;
+
+  // Team progress list
+  const list = document.getElementById('team-progress-list');
+  const teamOrder = ['FWC', ...TEAMS.map(t=>t[0])];
+  list.innerHTML = `<h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--accent);letter-spacing:1px;margin-bottom:1rem">Progreso por equipo</h3>`;
+
+  teamOrder.forEach(code => {
+    const stickers = TEAM_STICKERS[code];
+    const owned = stickers.filter(s => userCollection[s.id]).length;
+    const pct = Math.round(owned/stickers.length*100);
+    const name = TEAM_NAMES[code] || code;
+    list.innerHTML += `
+      <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.6rem">
+        <div style="width:110px;font-size:.8rem;color:var(--muted);text-align:right;flex-shrink:0">${name}</div>
+        <div style="flex:1;background:var(--bg);border-radius:999px;height:6px;overflow:hidden">
+          <div style="width:${pct}%;height:100%;background:${pct===100?'var(--green)':pct>50?'var(--accent)':'var(--accent2)'};border-radius:999px"></div>
+        </div>
+        <div style="font-size:.75rem;color:var(--muted);width:50px">${owned}/${stickers.length}</div>
+      </div>
+    `;
+  });
+}
+
+// ─── TOAST ────────────────────────────────────────────────
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2000);
+}
+
+</script>
+</body>
+</html>
